@@ -1,0 +1,36 @@
+:root { --bg:#f5f6f8; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --main:#1f4e79; --ok:#1c7c3a; --bad:#b42318; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --card:#1d2127; --ink:#e8eaed; --muted:#a2a9b3; --line:#343a42; --main:#7fb0e0; --ok:#5fcf7f; --bad:#ff7a6e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Noto Sans KR", sans-serif; }
+header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--main); color:#fff; }
+@media (prefers-color-scheme: dark) { header { color:#14171b; } }
+h1 { font-size:18px; margin:0; }
+main { max-width:720px; margin:0 auto; padding:12px 16px 40px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.row > input, .row > select { flex:1 1 200px; min-width:0; }
+input, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
+button, .filebtn { cursor:pointer; }
+.filebtn { border:1px solid var(--line); border-radius:6px; padding:8px; }
+label { color:var(--muted); }
+.role button { padding:4px 10px; border-color:#ffffff88; background:transparent; color:inherit; }
+.role button.on { background:#fff; color:var(--main); }
+.tabs { display:flex; gap:6px; }
+.tabs button { flex:1; }
+.tabs button.on, #add { background:var(--main); color:var(--card); border-color:var(--main); }
+code { background:var(--bg); padding:2px 6px; border-radius:4px; word-break:break-all; }
+.expected { margin:12px 0; }
+.dday { font-weight:600; }
+.dday.late { color:var(--bad); }
+.ok { color:var(--ok); font-weight:600; }
+.bad { color:var(--bad); font-weight:600; }
+#result ul { margin:4px 0; padding-left:20px; }
+#similar { margin-top:8px; font-size:14px; }
+#similar p { margin:4px 0; color:var(--muted); }
+#list { list-style:none; padding:0; }
+#list li { border-top:1px solid var(--line); padding:10px 0; }
+.st { font-size:13px; margin-right:6px; }
+.st.done { color:var(--ok); } .st.wait { color:var(--muted); }
+.ans { margin:4px 0 0 18px; color:var(--muted); }
+.reply { display:flex; gap:6px; margin:6px 0 0 18px; }
+.reply input { flex:1; min-width:0; }
