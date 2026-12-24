@@ -34,6 +34,8 @@ with sync_playwright() as p:
     pg.fill('#filename', 'hra20_1조-기업실무(우리가 만드는 HRA).hwpx')
     ok('R3 맞음', '규칙에 맞아요' in pg.text_content('#result'))
     ok('R6 메일 본문', pg.text_content('#mail-body') == 'hra20_1조-기업실무(우리가 만드는 HRA) 제출합니다.')
+    pg.fill('#filename', r'C:\Users\me\Desktop\hra20_1조-기업실무(우리가 만드는 HRA).hwpx')
+    ok('경로째 붙여 넣어도 맞음', '규칙에 맞아요' in pg.text_content('#result'))
     # 파일 고르기(내용은 안 읽고 이름만)
     pg.set_input_files('#file', files=[{'name': 'hra20_1조-기업실무(우리가 만드는 HRA).pptx', 'mimeType': 'application/octet-stream', 'buffer': b'x'}])
     ok('R3 파일 고르기 → 발표자료 확장자는 텍스트에서 틀림', '.pptx 파일은 받지 않아요' in pg.text_content('#result'))
