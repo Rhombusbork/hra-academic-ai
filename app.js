@@ -75,7 +75,7 @@
     const li = document.createElement('li');
     const st = document.createElement('span');
     st.className = 'st ' + (q.answer ? 'done' : 'wait');
-    st.textContent = q.answer ? '● 답변 완료' : '○ 대기';
+    st.textContent = q.answer ? '● 답변 완료' : '○ 답변 전';
     const t = document.createElement('span');
     t.className = 'qt';
     t.textContent = q.text;
@@ -88,7 +88,7 @@
     if (role === 'staff') {
       const box = document.createElement('div');
       box.className = 'reply';
-      box.innerHTML = '<input placeholder="답변 쓰기"><button type="button">답변</button>';
+      box.innerHTML = '<input placeholder="답변 쓰기" aria-label="답변 쓰기"><button type="button">답변 올리기</button>';
       box.querySelector('input').value = q.answer || '';
       box.querySelector('button').onclick = () => {
         q.answer = box.querySelector('input').value.trim();

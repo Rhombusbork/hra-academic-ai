@@ -41,7 +41,7 @@
     <p class="expected">올바른 파일명 <code id="expected"></code></p>
     <label for="filename">내 파일 이름</label>
     <div class="row">
-      <input id="filename" placeholder="파일 이름을 붙여 넣거나 오른쪽에서 파일 고르기">
+      <input id="filename" placeholder="예: hra20_1조-기업실무(과제명).hwpx">
       <label class="filebtn">파일 고르기<input id="file" type="file" hidden></label>
     </div>
     <div id="result" aria-live="polite"></div>
@@ -52,12 +52,12 @@
   </section>
 
   <section id="panel-qa" class="card" hidden>
-    <input id="search" type="search" placeholder="전체 질문에서 찾기">
+    <input id="search" type="search" aria-label="질문 찾기" placeholder="질문 찾기">
     <div id="ask">
       <label for="question">질문 쓰기</label>
       <div class="row">
         <input id="question" maxlength="200">
-        <button id="add" type="button">등록</button>
+        <button id="add" type="button">질문 올리기</button>
       </div>
       <div id="similar"></div>
     </div>

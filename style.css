@@ -1,20 +1,19 @@
-:root { --bg:#f5f6f8; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --main:#1f4e79; --ok:#1c7c3a; --bad:#b42318; }
-@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --card:#1d2127; --ink:#e8eaed; --muted:#a2a9b3; --line:#343a42; --main:#7fb0e0; --ok:#5fcf7f; --bad:#ff7a6e; } }
+:root { --bg:#f5f6f8; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --main:#1f4e79; --ok:#1c7c3a; --bad:#b42318; --field:#7a828d; --head:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --card:#1d2127; --ink:#e8eaed; --muted:#a2a9b3; --line:#343a42; --main:#7fb0e0; --ok:#5fcf7f; --bad:#ff7a6e; --field:#7d8591; --head:#14171b; } }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Noto Sans KR", sans-serif; }
-header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--main); color:#fff; }
-@media (prefers-color-scheme: dark) { header { color:#14171b; } }
+header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--main); color:var(--head); }
 h1 { font-size:18px; margin:0; }
 main { max-width:720px; margin:0 auto; padding:12px 16px 40px; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; }
 .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .row > input, .row > select { flex:1 1 200px; min-width:0; }
-input, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }
+input, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--field); border-radius:6px; padding:8px; }
 button, .filebtn { cursor:pointer; }
-.filebtn { border:1px solid var(--line); border-radius:6px; padding:8px; }
+.filebtn { border:1px solid var(--field); border-radius:6px; padding:8px; }
 label { color:var(--muted); }
-.role button { padding:4px 10px; border-color:#ffffff88; background:transparent; color:inherit; }
-.role button.on { background:#fff; color:var(--main); }
+.role button { padding:4px 10px; border-color:var(--head); background:transparent; color:inherit; }
+.role button.on { background:var(--head); color:var(--main); }
 .tabs { display:flex; gap:6px; }
 .tabs button { flex:1; }
 .tabs button.on, #add { background:var(--main); color:var(--card); border-color:var(--main); }
