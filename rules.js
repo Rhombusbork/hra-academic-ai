@@ -42,7 +42,8 @@
   // 파일 이름을 규칙과 비교해 틀린 곳 목록을 돌려준다.
   function check(file, a, kind) {
     const issues = [];
-    const { base, ext } = splitExt(file.trim());
+    // 탐색기에서 경로째 붙여 넣어도 파일 이름만 본다.
+    const { base, ext } = splitExt(file.trim().replace(/^.*[\\/]/, ''));
     const segs = segments(a);
     let pos = 0;
     let prev = null;
