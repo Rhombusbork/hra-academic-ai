@@ -1,1 +1,9 @@
+*.pdf
+*.hwp
+*.hwpx
+원본/
+밤로그/
+멈춤
+*.pptx
 __pycache__/
+app/data/_test/

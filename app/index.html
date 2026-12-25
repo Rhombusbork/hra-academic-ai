@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRA 과제 도우미</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>HRA 과제 도우미</h1>
+  <div class="role" role="group" aria-label="보기">
+    <button id="role-student" class="on" type="button">학생</button>
+    <button id="role-staff" type="button">운영진</button>
+  </div>
+  <a id="make-link" href="make.html" hidden>새 기수 데이터 만들기</a>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <label>내 조 <select id="my-team"></select></label>
+      <label>이름 <input id="my-name" value="학생A" maxlength="10"></label>
+      <span id="cohort" class="muted"></span>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button id="tab-sched" class="on" type="button">내 일정</button>
+    <button id="tab-sub" type="button">제출 관리</button>
+    <button id="tab-books" type="button">읽을 책</button>
+    <button id="tab-tools" type="button">검사·Q&amp;A</button>
+  </nav>
+
+  <section id="panel-sched" class="card">
+    <div id="sched-list"></div>
+    <button id="ics" type="button">달력 파일(.ics) 받기</button>
+  </section>
+
+  <section id="panel-sub" class="card" hidden>
+    <div class="row"><b id="sub-count"></b><label><input id="sub-past" type="checkbox"> 지난 마감도 보기</label></div>
+    <div id="sub-list"></div>
+  </section>
+
+  <section id="panel-books" class="card" hidden>
+    <table><thead><tr><th>수업</th><th>고전</th><th>경영서</th></tr></thead><tbody id="books-body"></tbody></table>
+  </section>
+
+  <div id="panel-tools" hidden>
+  <section class="card">
+    <label for="assignment">과제</label>
+    <div class="row">
+      <select id="assignment"></select>
+      <span id="dday" class="dday"></span>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button id="tab-check" class="on" type="button">제출 전 검사</button>
+    <button id="tab-qa" type="button">과제 Q&amp;A</button>
+  </nav>
+
+  <section id="panel-check" class="card">
+    <div class="row">
+      <label>제출물 <select id="kind"><option value="text">텍스트</option><option value="slides">발표자료</option></select></label>
+    </div>
+    <p class="expected">올바른 파일명 <code id="expected"></code></p>
+    <label for="filename">내 파일 이름</label>
+    <div class="row">
+      <input id="filename" placeholder="예: HRA20_1조-기업실무(과제명).hwpx">
+      <label class="filebtn">파일 고르기<input id="file" type="file" hidden></label>
+    </div>
+    <div id="result" aria-live="polite"></div>
+    <div id="mail" hidden>
+      <p>받는 곳 <span id="mail-to"></span></p>
+      <p>메일 제목 <code id="mail-subject"></code> <button type="button" data-copy="mail-subject">복사</button></p>
+      <p>메일 본문 <code id="mail-body"></code> <button type="button" data-copy="mail-body">복사</button></p>
+    </div>
+  </section>
+
+  <section id="panel-qa" class="card" hidden>
+    <input id="search" type="search" aria-label="질문 찾기" placeholder="질문 찾기">
+    <div id="ask">
+      <label for="question">질문 쓰기</label>
+      <div class="row">
+        <input id="question" maxlength="200">
+        <button id="add" type="button">질문 올리기</button>
+      </div>
+      <div id="similar"></div>
+    </div>
+    <ul id="list"></ul>
+  </section>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+<script src="real.js"></script>
+<script src="tabs.js"></script>
+</body>
+</html>

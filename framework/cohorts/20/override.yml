@@ -1,0 +1,7 @@
+# 20기 fixes the parsers can't decide (see 기획/5_데이터원천.md).
+# 경영서: guidebook 경영서 page says "1주 전 월요일" (-12) but the submission table,
+# the 제출 안내 PDF and the real calendar use "수업 주 월요일" (-5). Real practice wins.
+deadlines:
+  경영서: -5
+# filenames: guidebook wins over the 제출 안내 PDF examples (default; nothing to override).
+# roles / professor_emails / moved_deadlines: 운영진 입력, kept out of the public repo.

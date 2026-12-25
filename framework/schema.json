@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HRA cohort data (app/data/<cohort>.json)",
+  "type": "object",
+  "required": ["schema", "cohort", "deadline_rules", "filenames", "classes", "report"],
+  "properties": {
+    "schema": {"const": 1},
+    "cohort": {"type": "integer"},
+    "period": {"type": "object", "properties": {"start": {"type": ["string", "null"], "format": "date"}, "end": {"type": ["string", "null"], "format": "date"}}},
+    "class_weekday": {"type": "integer", "minimum": 0, "maximum": 6, "description": "0=Mon … 5=Sat"},
+    "teams": {"type": "array", "items": {"type": "string", "pattern": "^\\d+조$"}},
+    "deadline_rules": {"type": "object", "description": "kind → rule as data",
+      "additionalProperties": {"type": "object", "required": ["rule", "offset", "source"],
+        "properties": {"rule": {"type": "string", "pattern": "^수업일[+-]\\d+$"}, "offset": {"type": "integer"}, "text": {"type": "string"}, "source": {"type": "string"}}}},
+    "filenames": {"type": "object", "description": "file kind → template with {cohort} {name} {team} {title}",
+      "additionalProperties": {"type": "object", "required": ["template"], "properties": {"template": {"type": "string"}, "source": {"type": "string"}}}},
+    "mail": {"type": "object", "properties": {"to": {"type": "object"}, "subject": {"type": ["object", "null"]}, "professor_emails": {}}},
+    "roles": {"type": "array"},
+    "classes": {"type": "array", "items": {"type": "object", "required": ["date"],
+      "properties": {"date": {"type": "string", "format": "date"}, "classics": {"type": "array", "items": {"type": "string"}},
+        "book": {"type": "string"}, "biz": {"type": "string"}, "teams": {"type": "array"}}}},
+    "report": {"type": "object", "properties": {"parsed": {"type": "array"}, "overridden": {"type": "array"}, "missing": {"type": "array"}, "conflicts": {"type": "array"}}},
+    "generated": {"type": "string"}
+  }
+}
