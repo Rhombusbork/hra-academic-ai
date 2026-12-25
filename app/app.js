@@ -14,28 +14,42 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(questions)); } catch (e) {} }
   let questions = load();
 
-  // 과제 목록
-  D.assignments.forEach((a) => {
-    const o = document.createElement('option');
-    o.value = a.id;
-    o.textContent = `${a.activity} · ${a.title} (마감 ${a.deadline.slice(5).replace('-', '/')})`;
-    $('assignment').appendChild(o);
-  });
-  for (let i = 1; i <= 6; i++) {
-    const o = document.createElement('option');
-    o.value = i; o.textContent = `${i}조`;
-    $('team').appendChild(o);
+  // 과제 목록: 기수 데이터(real.js)의 낼 것들에서. 같은 수업·같은 책은 가장 가까운 마감 하나만.
+  let list = [];
+  function fill() {
+    const X = window.HRAReal;
+    R.setData(X.data.filenames, X.data.cohort);
+    const t0 = X.iso(today);
+    const seen = new Set();
+    const all = [];
+    X.items().forEach((i) => i.titles.forEach((t, n) => {
+      const key = `${i.cls}|${i.fk}|${t}`;
+      if (i.due < t0 || seen.has(key)) return;
+      seen.add(key);
+      all.push({ id: `${i.cls}-${i.fk}-${n}`, activity: i.fk, label: i.label, title: t, deadline: i.due, to: i.to });
+    }));
+    list = all.length ? all : [];
+    const keep = $('assignment').value;
+    $('assignment').innerHTML = '';
+    list.forEach((a) => {
+      const o = document.createElement('option');
+      o.value = a.id;
+      o.textContent = `${a.label} · ${a.title} (마감 ${X.md(a.deadline)})`;
+      $('assignment').appendChild(o);
+    });
+    if (list.some((a) => a.id === keep)) $('assignment').value = keep;
   }
 
-  const cur = () => D.assignments.find((a) => a.id === $('assignment').value);
+  const cur = () => list.find((a) => a.id === $('assignment').value) || list[0] || { id: '', activity: '기업실무', title: '과제명', deadline: '', to: '' };
   const info = () => {
     const a = cur();
-    return { activity: a.activity, title: a.title, team: $('team').value, name: $('name').value.trim() || '이름' };
+    return { activity: a.activity, title: a.title, team: $('my-team').value || '1조', name: $('my-name').value.trim() || '이름' };
   };
 
   function renderDday() {
-    const n = R.daysLeft(cur().deadline, today);
     const el = $('dday');
+    if (!cur().deadline) { el.textContent = '남은 과제가 없어요'; return; }
+    const n = R.daysLeft(cur().deadline, today);
     el.textContent = n > 0 ? `D-${n}` : n === 0 ? 'D-day' : `마감 ${-n}일 지남`;
     el.classList.toggle('late', n < 0);
   }
@@ -43,7 +57,6 @@
   function renderCheck() {
     const a = info();
     const kind = $('kind').value;
-    $('name-wrap').hidden = a.activity === '기업실무';
     const exts = R.EXT[kind].map((e) => '.' + e).join(' · ');
     $('expected').textContent = `${R.buildName(a)}  (${exts})`;
     const f = $('filename').value.trim();
@@ -57,6 +70,7 @@
       const m = R.mail(a);
       $('mail-subject').textContent = m.subject;
       $('mail-body').textContent = m.body;
+      $('mail-to').textContent = cur().to || '가이드북 제출 안내를 보세요';
       $('mail').hidden = false;
     } else {
       const p = document.createElement('p');
@@ -99,12 +113,13 @@
     return li;
   }
 
+  const mine = (q) => q.aid === cur().id || q.aid === 'kind:' + cur().activity;
   function renderQA() {
     const s = $('search').value.trim();
     const list = $('list');
     list.innerHTML = '';
     const shown = s ? questions.filter((q) => (q.text + ' ' + (q.answer || '')).includes(s))
-                    : questions.filter((q) => q.aid === cur().id);
+                    : questions.filter(mine);
     shown.forEach((q) => list.appendChild(item(q)));
     if (!shown.length) list.innerHTML = '<li>질문이 없어요</li>';
     $('ask').hidden = role === 'staff';
@@ -114,7 +129,7 @@
   function renderSimilar() {
     const box = $('similar');
     box.innerHTML = '';
-    const sims = R.similar($('question').value, questions.filter((q) => q.aid === cur().id));
+    const sims = R.similar($('question').value, questions.filter(mine));
     if (!sims.length) return;
     const p = document.createElement('p');
     p.textContent = '비슷한 질문이 이미 있어요';
@@ -144,12 +159,15 @@
     role = r;
     $('role-student').classList.toggle('on', r === 'student');
     $('role-staff').classList.toggle('on', r === 'staff');
+    $('make-link').hidden = r !== 'staff';
     renderQA();
   }
 
   $('assignment').onchange = () => { renderDday(); renderCheck(); renderQA(); };
-  ['team', 'kind'].forEach((id) => ($(id).onchange = renderCheck));
-  ['name', 'filename'].forEach((id) => ($(id).oninput = renderCheck));
+  $('kind').onchange = renderCheck;
+  $('filename').oninput = renderCheck;
+  $('my-name').addEventListener('input', renderCheck);
+  $('my-team').addEventListener('change', () => { fill(); renderDday(); renderCheck(); renderQA(); });
   $('file').onchange = (e) => { const f = e.target.files[0]; if (f) { $('filename').value = f.name; renderCheck(); } };
   $('tab-check').onclick = () => tab('check');
   $('tab-qa').onclick = () => tab('qa');
@@ -168,6 +186,7 @@
     };
   });
 
-  renderDday(); renderCheck(); renderQA();
+  document.addEventListener('hra-data', () => { fill(); renderDday(); renderCheck(); renderQA(); });
+  if (window.HRAReal) { fill(); renderDday(); renderCheck(); renderQA(); }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

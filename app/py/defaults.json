@@ -1,0 +1,69 @@
+{
+  "_note": "Parser vocabulary. Next cohort: add words here, not code. Kinds are the deliverables a student submits.",
+  "kinds": {
+    "고전1차": {
+      "words": [
+        "1차"
+      ],
+      "family": "고전"
+    },
+    "고전2차": {
+      "words": [
+        "2차"
+      ],
+      "family": "고전"
+    },
+    "경영서": {
+      "words": [
+        "경영서"
+      ],
+      "family": "경영서"
+    },
+    "기업실무": {
+      "words": [
+        "기업실무",
+        "케이스 스터디",
+        "케이스스터디"
+      ],
+      "family": "기업실무"
+    }
+  },
+  "file_kinds": [
+    "고전",
+    "에세이",
+    "경영서",
+    "기업실무"
+  ],
+  "deadline_phrases": [
+    {
+      "re": "수업\\s*(?:1\\s*주\\s*)?전\\s*주?\\s*월요일",
+      "week": -1,
+      "weekday": 0
+    },
+    {
+      "re": "(?<!전 )수업\\s*(?:당\\s*)?주\\s*월요일",
+      "week": 0,
+      "weekday": 0
+    },
+    {
+      "re": "1\\s*주\\s*전\\s*월요일",
+      "week": -1,
+      "weekday": 0
+    }
+  ],
+  "placeholders": {
+    "이름": "{name}",
+    "0조": "{team}",
+    "N조": "{team}"
+  },
+  "schedule_kinds": {
+    "고전 1차": "고전1차",
+    "고전 2차": "고전2차",
+    "경영서": "경영서",
+    "기업실무": "기업실무"
+  },
+  "context_lines_back": 12,
+  "mail_heading_re": "제출\\s*(?:하는\\s*)?(?:곳|처)|보낼\\s*곳",
+  "mail_subject_re": "메일\\s*(?:의\\s*)?제목",
+  "_note_schedule_kinds": "Keys match with spaces optional (고전 1차 = 고전1차)."
+}
